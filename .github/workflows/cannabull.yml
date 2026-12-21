@@ -1,5 +1,8 @@
 name: Refresh Cannabull
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cannabull.yml', 'scripts/cannabull.mjs']
   workflow_dispatch:
   schedule:
     - cron: '17 */3 * * *'
@@ -17,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - run: node scripts/cannabull.mjs
+      - run: mkdir -p assets && node scripts/cannabull.mjs
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
