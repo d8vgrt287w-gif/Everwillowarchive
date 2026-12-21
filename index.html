@@ -459,7 +459,7 @@ async function loadCannabull(){
  const d=await r.json(),date=new Date(d.checked);
  if(!Number.isInteger(d.level)||!Number.isFinite(+date)||Date.now()-date>48*3600000)return;
  const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
- add(box,'strong',['Level '+d.level,d.guild,d.ilvl?'Item level '+d.ilvl:null].filter(Boolean).join(' · '));
+ add(box,'strong',['Level '+d.level,d.guild,Number.isSafeInteger(d.gearScore)&&d.gearScore>0?'GearScore '+d.gearScore:null].filter(Boolean).join(' · '));
  if(d.gear?.length){const panel=add(box,'details','');add(panel,'summary','Equipped gear').style.cursor='pointer';for(const [slot,item] of d.gear)add(panel,'div',slot+' — '+item)}
  add(box,'div','Armory snapshot · '+date.toLocaleString()).style.fontSize='0.9rem';
  }catch{box.replaceChildren()}
