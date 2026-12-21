@@ -14,7 +14,8 @@ async function get(part){
 const profile=await get('');
 if(!Number.isInteger(profile.level)||profile.level<1||!String(profile.name).toLowerCase().startsWith('cannabull'))throw Error('Unexpected profile');
 const equipment=await get('/equipment').catch(e=>{console.warn(e.message);return {}});
-const data={level:profile.level,guild:profile.guild?.name||null,ilvl:profile.equipped_item_level||null,gear:(equipment.equipped_items||[]).map(x=>[x.slot?.name,x.name]).filter(pair=>pair.every(x=>typeof x==='string')).slice(0,24)};
+const score=profile.gear_score??equipment.gear_score;
+const data={level:profile.level,guild:profile.guild?.name||null,...(Number.isSafeInteger(score)&&score>0?{gearScore:score}:{}),gear:(equipment.equipped_items||[]).map(x=>[x.slot?.name,x.name]).filter(pair=>pair.every(x=>typeof x==='string')).slice(0,24)};
 let previous={};
 try{previous=JSON.parse(await readFile(path,'utf8'))}catch(e){if(e.code!=='ENOENT')throw e}
 const {checked,...last}=previous;
